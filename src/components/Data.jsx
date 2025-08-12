@@ -1,29 +1,16 @@
 import Form from "./Form.jsx";
 import Weather from "./Weather.jsx";
-import {useState} from "react";
-import {api_key, base_url} from "../utils/constants.js";
+import {useDispatch, useSelector} from "react-redux";
+import {fetchWeather} from "../actions/weatherAction.js";
 
 const Data = () => {
-    const [weatherInfo, setWeatherInfo] = useState({});
-    const [message, setMessage] = useState('Enter city name');
+    const {weatherInfo} = useSelector(state => state.weather);
+    const {message} = useSelector(state => state.message);
+    const dispatch = useDispatch();
 
-    const getWeather = city => {
-        fetch(`${base_url}?q=${city}&appid=${api_key}&units=metric`)
-            .then(res => res.json())
-            .then(data => {
-                setWeatherInfo({
-                    country: data.sys.country,
-                    city: data.name,
-                    temp: data.main.temp,
-                    pressure: data.main.pressure,
-                    sunset: (new Date(data.sys.sunset * 1000)).toLocaleTimeString()
-                });
-                setMessage('');
-            })
-            .catch(e => {
-                console.log(e)
-                setMessage('Enter correct city name');
-            })
+
+    const getWeather = (city) => {
+        dispatch(fetchWeather(city));
     }
 
     return (
