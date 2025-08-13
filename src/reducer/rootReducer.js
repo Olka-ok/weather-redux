@@ -1,6 +1,11 @@
-import { GET_MESSAGE, GET_WEATHER} from "../actions/weatherAction.js";
+import {GET_MESSAGE, GET_WEATHER} from "../actions/weatherAction.js";
 
-export const rootReducer = (state, action) => {
+const defaultState = {
+    weather: {},
+    message: 'Enter city name'
+}
+
+export const rootReducer = (state = defaultState, action) => {
     switch (action.type) {
         case GET_MESSAGE:
             return {...state, message: action.payload};
